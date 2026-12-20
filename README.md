@@ -4,6 +4,40 @@ Five runs five assistants on a Mac through one Spring Boot application. Open the
 
 **Verified on 20 December 2026.** A blank-input Gmail run completed at 9:28 PM IST and produced a report. Tech research saved a report with sources. Job scout returned no matching listings in its sample. Live Java and LinkedIn output and unattended overnight operation remain unverified. The Maven build and three automated tests passed with simulated sources and model responses.
 
+## Dashboard screenshots
+
+These screenshots show the Five dashboard with fictional inputs and illustrative responses. The same short Java example appears in the quick start below.
+
+![Java developer reviewing an empty-array case and suggesting a guard clause and JUnit assertion](docs/screenshots/developer.png)
+
+<details>
+<summary>Email assistant · Find a deadline and draft a reply</summary>
+
+![Release request with a noon deadline, action items and a suggested reply](docs/screenshots/email.png)
+
+</details>
+
+<details>
+<summary>Job scout · Compare two remote openings</summary>
+
+![Two Java roles ranked by location eligibility and salary information](docs/screenshots/jobs.png)
+
+</details>
+
+<details>
+<summary>Tech research · Turn headlines into engineering questions</summary>
+
+![Three headlines with practical follow-ups for Java, Spring AI and PostgreSQL](docs/screenshots/research.png)
+
+</details>
+
+<details>
+<summary>LinkedIn writer · Draft a post about interview feedback</summary>
+
+![Short draft showing how to give a candidate specific feedback](docs/screenshots/linkedin.png)
+
+</details>
+
 ## Start on this Mac
 
 The project is in `~/Downloads/Five`. Java 25, Maven and Ollama with `qwen3:1.7b` were present during setup. The project targets Java 21 and uses Spring Boot 4.1.2 and Spring AI 2.0.0. No OpenAI API key or database is required.
