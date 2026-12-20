@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Five · Personal agents</title>
+<style>
+*{box-sizing:border-box}body{margin:5vh auto;padding:0 24px;max-width:1100px;background:#f6f6f1;color:#152e28;font:16px system-ui}
+header,section{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font:56px Georgia;margin:0}small,aside{color:#50675f}main{display:grid;grid-template-columns:250px 1fr;gap:24px;margin-top:36px}
+article,nav button{background:white;border-radius:15px;padding:22px;border:1px solid #dde3db}button{cursor:pointer;font:inherit;color:inherit}nav button{text-align:left;display:block;width:100%;margin:0 0 8px;padding:17px}
+nav small{display:block;margin-top:5px}button.active,#run{background:#124f42;color:white}.active small{color:#b3e6d0}#run{padding:11px 18px;border:0;border-radius:9px}button:disabled{opacity:.5}textarea,pre{width:100%;font:15px/1.6 system-ui;white-space:pre-wrap;overflow-wrap:anywhere}textarea{padding:12px;border:1px solid #ccd8d0;border-radius:8px;margin:14px 0;resize:vertical}pre{min-height:110px}article{min-width:0}h2{margin:0 0 10px}h3{border-top:1px solid #dde3db;padding-top:20px}aside{margin-top:18px;font-size:14px}@media(max-width:660px){main{grid-template-columns:1fr}nav button{padding:9px}}
+</style>
+<header><h1>Five</h1><small>LOCAL WORKSPACE &nbsp; / &nbsp; IST</small></header>
+<aside>Review drafts here. Nothing is sent, published or applied automatically.</aside>
+<main><nav></nav><article><h2></h2><small id="help"></small>
+<textarea rows="5" maxlength="8000" aria-label="Task or source material"></textarea>
+<section><span role="status"></span><button id="run">Run agent</button></section>
+<h3>Last successful result</h3><pre></pre></article></main>
+<script>
+const $=s=>document.querySelector(s), drafts={}, hints={
+email:'Paste an email, or leave blank to read recent unread Gmail when configured.',
+jobs:'Leave blank for remote Java jobs from Remotive, or paste openings to rank.',
+developer:'Describe a task or paste a code snippet. Remove secrets first.',
+research:'Leave blank for Hacker News headlines, or paste material to analyse.',
+linkedin:'Leave blank for a suggested topic, or enter your own idea.'};
+let cards=[],active='developer';
+function render(){
+ const c=cards.find(x=>x.id===active);if(!c)return;
+ $('nav').replaceChildren(...cards.map(x=>{
+ const b=document.createElement('button');b.textContent=x.name;
+ const sub=document.createElement('small');sub.textContent=x.schedule;b.append(sub);
+ b.className=x.id===active?'active':'';
+ b.onclick=()=>{drafts[active]=$('textarea').value;active=x.id;$('textarea').value=drafts[active]||'';render()};return b}));
+ $('h2').textContent=c.name;$('#help').textContent=hints[active];
+ $('span').textContent=c.status;$('#run').disabled=c.status==='Working';
+ $('pre').textContent=c.report||'No report yet.';
+}
+async function refresh(){try{const r=await fetch('/team',{cache:'no-store'});if(!r.ok)throw Error();cards=await r.json();render()}catch{$('span').textContent='Server offline'}}
+$('#run').onclick=async()=>{
+ const input=$('textarea').value.trim();
+ if(!input&&(active==='developer'||active==='email'&&cards[0].status==='Paste only'))return alert('Enter a task or email first.');
+ $('#run').disabled=true;
+ try{const r=await fetch('/run/'+active,{method:'POST',headers:{'Content-Type':'text/plain','X-Five':'local'},body:input});if(!r.ok)alert('Check your input and connection.')}finally{refresh()}
+};refresh();setInterval(refresh,3500)
+</script></html>
